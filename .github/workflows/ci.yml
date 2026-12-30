@@ -15,7 +15,7 @@ concurrency:
 jobs:
   casks:
     name: Check the casks
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
       HOMEBREW_NO_AUTO_UPDATE: "1"
@@ -26,6 +26,8 @@ jobs:
           persist-credentials: false
       - name: Use this copy as the tap
         run: |
+          echo /home/linuxbrew/.linuxbrew/bin >> "$GITHUB_PATH"
+          export PATH="/home/linuxbrew/.linuxbrew/bin:$PATH"
           tap="$(brew --repository)/Library/Taps/nehemming/homebrew-tap"
           mkdir -p "$(dirname "$tap")"
           cp -R "$GITHUB_WORKSPACE" "$tap"
